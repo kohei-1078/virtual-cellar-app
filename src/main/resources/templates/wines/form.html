@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja"
+      th:replace="~{fragments/layout :: layout(~{::body})}"
+      th:with="pageTitle='ワイン登録/編集'">
+<body>
+
+<th:block th:with="formAction=(${wine.id} != null) ? @{/wines/{id}(id=${wine.id})} : @{/wines}">
+    <form th:action="${formAction}" method="post" th:object="${wine}" class="form">
+
+        <!-- ← th:object の後なら #fields が使える -->
+        <h1 th:text="${#fields.hasErrors()} ? '入力エラー' : (${wine.id} != null ? '編集' : '新規登録')">フォーム</h1>
+
+        <div class="field">
+            <label>名前 <span class="req">*</span></label>
+            <input type="text" th:field="*{name}" />
+            <div class="error" th:errors="*{name}">error</div>
+        </div>
+
+        <div class="field">
+            <label>タイプ</label>
+            <select th:field="*{type}">
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t}">RED</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>国</label>
+            <input type="text" th:field="*{country}" />
+            <div class="error" th:errors="*{country}">error</div>
+        </div>
+
+        <div class="field">
+            <label>年号</label>
+            <input type="number" th:field="*{vintage}" min="1900" max="2100"/>
+            <div class="error" th:errors="*{vintage}">error</div>
+        </div>
+
+        <div class="field">
+            <label>価格</label>
+            <input type="number" th:field="*{price}" step="0.01" min="0"/>
+            <div class="error" th:errors="*{price}">error</div>
+        </div>
+
+        <div class="field">
+            <label>メモ</label>
+            <textarea th:field="*{notes}" rows="4"></textarea>
+            <div class="error" th:errors="*{notes}">error</div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" type="submit">保存</button>
+            <a class="btn outline" th:href="@{/wines}">キャンセル</a>
+        </div>
+    </form>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    active: dev
+  thymeleaf:
+    cache: false
+  mvc:
+    view:
+      prefix: classpath:/templates/
+      suffix: .html
+
+server:
+  port: 8080

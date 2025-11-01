@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja"
+      th:replace="~{fragments/layout :: layout(~{::body})}"
+      th:with="pageTitle='ワイン一覧'">
+<body>
+    <div class="header-row">
+        <h1>ワイン一覧</h1>
+        <a class="btn" th:href="@{/wines/new}">新規登録</a>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th><th>名前</th><th>タイプ</th><th>国</th><th>年号</th><th>価格</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="w : ${wines}">
+            <td th:text="${w.id}">1</td>
+            <td>
+                <a th:href="@{|/wines/${w.id}|}" th:text="${w.name}">name</a>
+            </td>
+            <td th:text="${w.type}">RED</td>
+            <td th:text="${w.country}">France</td>
+            <td th:text="${w.vintage}">2020</td>
+            <td th:text="${#numbers.formatDecimal(w.price, 0, 'COMMA', 2, 'POINT')}">0</td>
+            <td>
+                <a class="link" th:href="@{|/wines/${w.id}/edit|}">編集</a>
+                <form th:action="@{|/wines/${w.id}/delete|}" method="post" style="display:inline">
+                    <button class="link danger" type="submit" onclick="return confirm('削除しますか？')">削除</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

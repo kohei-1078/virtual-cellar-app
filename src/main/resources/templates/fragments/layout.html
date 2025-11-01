@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja"
+      th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} ?: 'Wine App'">Wine App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/}" class="brand">Wine App</a>
+    <div class="menu">
+        <a th:href="@{/}">ダッシュボード</a>
+        <a th:href="@{/wines}">ワイン一覧</a>
+        <a th:href="@{/wines/new}">新規登録</a>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- 子から受け取った中身をここに差し込む -->
+    <div th:insert="${content}"></div>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2025 Wine Management</p>
+</footer>
+</body>
+</html>
